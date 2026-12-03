@@ -1,0 +1,12 @@
+{
+  "appId": "com.lumenxyz.app",
+  "appName": "Lumen",
+  "webDir": "www",
+  "server": {
+    "url": "https://lumenxyz.vercel.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
