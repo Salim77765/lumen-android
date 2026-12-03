@@ -1,10 +1,13 @@
 package com.lumenxyz.app;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.os.Build;
+
+import androidx.core.view.WindowCompat;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -18,6 +21,14 @@ public class MainActivity extends BridgeActivity {
         getBridge().getWebView().getSettings().setUserAgentString(
             getBridge().getWebView().getSettings().getUserAgentString() + " LumenApp"
         );
+
+        // True edge-to-edge: content draws behind system bars, bars are transparent
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
 
         // Immersive sticky: hide status + nav bars; they peek back on swipe
         hideSystemBars();
